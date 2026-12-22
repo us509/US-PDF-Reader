@@ -789,7 +789,7 @@ public class MainActivity extends AppCompatActivity {
         } else if ("settings".equals(name)) {
             titleView.setText("Settings");
             if (!ScanForegroundService.isJobRunning) {
-                setStatus("Mode: " + prefs.getScanMode().toUpperCase(Locale.US));
+                setStatus("Mode: " + prefs.getScanMode().toUpperCase(Locale.US), false);
             }
             announce("Settings opened");
         } else if ("files".equals(name)) {
@@ -1127,11 +1127,13 @@ public class MainActivity extends AppCompatActivity {
 
         EditText etF = new EditText(this);
         etF.setInputType(InputType.TYPE_CLASS_NUMBER);
+        etF.setHint("From Page");
         etF.setText(String.valueOf(scannedPageOrder.get(0)));
         box.addView(etF);
 
         EditText etT = new EditText(this);
         etT.setInputType(InputType.TYPE_CLASS_NUMBER);
+        etT.setHint("To Page");
         etT.setText(String.valueOf(scannedPageOrder.get(scannedPageOrder.size() - 1)));
         box.addView(etT);
 

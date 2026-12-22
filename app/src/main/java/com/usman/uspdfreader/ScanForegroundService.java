@@ -358,6 +358,9 @@ public class ScanForegroundService extends Service {
                     emitDone("audio", false, "Audio error: " + e.getMessage(), null, 1, null, true);
                 }
             });
+        } else {
+            isJobRunning = false;
+            stopSelf();
         }
 
         return START_NOT_STICKY;
